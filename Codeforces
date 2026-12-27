@@ -1,1 +1,59 @@
-Codeforce sol
+//Hello 
+#include<bits/stdc++.h>
+
+#define ii pair <int, int>
+#define li pair <long long, int>
+#define ALL(_s) _s.begin(), _s.end()
+#define _ALL(_s, _n) _s, _s + _n 
+#define FOR(i, l, r) for(int i = l; i <= r; i++)
+#define REP(i, l, r) for(int i = l; i < r; i++)
+#define file(name) freopen(#name ".INP", "r", stdin); freopen(#name ".OUT", "w", stdout);
+
+using namespace std;
+
+__int128 read() { string s; cin >> s; __int128 x = 0; int sign = 1, i = 0; if(s[0] == '-') sign = -1, i = 1; for(; i < s.size(); i++) x = x * 10 + (s[i] - '0'); return x * sign; }
+void print(__int128 x) { if(x < 0) { cout << '-'; x = -x; } if(x == 0) { cout << 0; return; } string s; while(x > 0) { s += char(x % 10 + '0'); x /= 10; } reverse(s.begin(), s.end()); cout << s; }
+
+const int maxn = 1e6;
+const int _maxn = 1e5;
+const int maxn_ = 2e5;
+const int MOD = 1e9 + 7;
+
+// int a[maxn_ + 5];
+
+void Accomplish_Hsgs() {
+    int n, m; cin >> n >> m;
+    
+    vector <long long> odd(n + 1, 0);
+    vector <long long> even(n + 1, 0);
+    for(int i = 1; i <= n; i++) {
+        int x; cin >> x;
+        even[i] = even[i - 1], odd[i] = odd[i - 1];
+        
+        if(i % 2 == 0) even[i] += x;
+        else odd[i] += x;
+    }
+
+    while(m--) {
+        int x; cin >> x;
+        
+        if(even[n] < x && odd[n] < x) { cout << -1 << '\n'; continue; }
+        
+        auto l = lower_bound(even.begin() + 1, even.end(), x);
+        auto r = lower_bound(odd.begin() + 1, odd.end(), x);
+        int d = n + 1, o = n + 1;
+        
+        if(l != even.end()) d = distance(even.begin(), l);
+        if(r != odd.end()) o = distance(odd.begin(), r);
+        
+        cout << min(d, o) << '\n';
+    }
+}
+
+int main(){
+    cin.tie(nullptr);
+    ios_base::sync_with_stdio(false);
+    int T = 1; //cin >> T;
+    while(T--) Accomplish_Hsgs();
+    return 0; 
+} 
